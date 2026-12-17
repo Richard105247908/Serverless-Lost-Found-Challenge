@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FindBack — Serverless Lost &amp; Found</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1>FindBack</h1>
+        <span id="modeBadge" class="badge badge-demo">Demo Mode</span>
+      </div>
+
+      <div class="header-actions">
+        <button id="openModalBtn" class="btn btn-primary">+ Report Item</button>
+        <button id="authBtn" class="btn btn-secondary">Sign In</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls" aria-label="Filter items">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-type="ALL" role="tab" aria-selected="true">All</button>
+        <button class="tab" data-type="LOST" role="tab" aria-selected="false">Lost</button>
+        <button class="tab" data-type="FOUND" role="tab" aria-selected="false">Found</button>
+      </div>
+
+      <div class="search-wrap">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search title, location, or AI labels (e.g. Headphones, Station)..."
+          aria-label="Search items"
+        />
+        <button id="refreshBtn" class="btn btn-ghost" title="Refresh items">Refresh</button>
+      </div>
+    </section>
+
+    <section id="itemsGrid" class="grid" aria-live="polite"></section>
+    <p id="emptyState" class="empty-state hidden">No matching items found.</p>
+  </main>
+
+  <!-- Report Item Modal -->
+  <div id="reportModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Report a Lost or Found Item</h2>
+        <button id="closeModalBtn" class="icon-btn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="reportForm">
+        <div class="field">
+          <label>Report Type</label>
+          <div class="segmented">
+            <label class="seg-option">
+              <input type="radio" name="reportType" value="LOST" checked />
+              <span>I Lost Something</span>
+            </label>
+            <label class="seg-option">
+              <input type="radio" name="reportType" value="FOUND" />
+              <span>I Found Something</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="titleInput">Item Title</label>
+          <input id="titleInput" name="title" type="text" required maxlength="80" placeholder="e.g. Black wireless earbuds case" />
+        </div>
+
+        <div class="field">
+          <label for="locationInput">Location</label>
+          <input id="locationInput" name="location" type="text" required maxlength="100" placeholder="e.g. King's Cross Station, Platform 4" />
+        </div>
+
+        <div class="field">
+          <label for="descInput">Description</label>
+          <textarea id="descInput" name="description" rows="3" maxlength="400" placeholder="Distinctive marks, colour, approximate time..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="photoInput">Photo (JPG/PNG/WebP, max 5 MB)</label>
+          <input id="photoInput" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required />
+          <img id="photoPreview" class="preview hidden" alt="Selected item preview" />
+          <small class="hint">Uploaded directly to Amazon S3 via a short-lived presigned URL, then auto-tagged by Amazon Rekognition.</small>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancelModalBtn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="submitBtn" class="btn btn-primary">Submit Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
