@@ -2,12 +2,12 @@
 // 1. CONFIGURATION — Replace these values after deploying your AWS stack
 // =============================================================================
 const CONFIG = {
-  DEMO_MODE: true, // Set to false once API Gateway + Cognito are deployed
-  API_BASE_URL: "https://YOUR_API_ID.execute-api.eu-west-2.amazonaws.com",
-  COGNITO_DOMAIN: "https://YOUR_DOMAIN.auth.eu-west-2.amazoncognito.com",
-  COGNITO_CLIENT_ID: "YOUR_PUBLIC_APP_CLIENT_ID",
+  DEMO_MODE: false,
+  API_BASE_URL: "https://5kgf12h7mj.execute-api.eu-west-2.amazonaws.com",
+  COGNITO_DOMAIN: "https://eu-west-2wykpqs3te.auth.eu-west-2.amazoncognito.com",
+  COGNITO_CLIENT_ID: "20tor1ipoont73r50kki56oo7m",
   REDIRECT_URI: window.location.origin + window.location.pathname,
-  MAX_FILE_BYTES: 5 * 1024 * 1024, // 5 MB
+  MAX_FILE_BYTES: 5 * 1024 * 1024,
 };
 
 // =============================================================================
